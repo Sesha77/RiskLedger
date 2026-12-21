@@ -1,0 +1,151 @@
+# Python Dependencies
+
+The following Python libraries are used in the CreditPulse project.
+
+| Library | Purpose |
+|---|---|
+| pandas | Data manipulation and analysis |
+| numpy | Numerical computations |
+| matplotlib | Data visualization |
+| seaborn | Statistical data visualization |
+| scikit-learn | Machine learning model development and evaluation |
+| streamlit | Interactive web application |
+| mysql-connector-python | MySQL database connectivity |
+| joblib | Saving and loading trained machine learning models |
+| shap | Model explainability |
+| jupyter | Running Jupyter notebooks |
+| ipykernel | Python kernel support for Jupyter and VS Code |
+
+## 14. Installation and Setup Instructions
+
+### Prerequisites
+
+Install the following software before running the project:
+
+- Python (preferably Python 3.12 for broad library compatibility)
+- Visual Studio Code
+- MySQL Server and MySQL Workbench
+- Microsoft Power BI Desktop (for viewing the dashboard)
+
+### Step 1 – Clone the Repository
+
+Open the terminal and execute:
+
+```bash
+git clone https://github.com/Sesha77/RiskLedger.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd RiskLedger
+```
+
+### Step 2 – Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt:**
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+### Step 3 – Install Python Dependencies
+
+Upgrade pip:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+Install the required packages:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Step 4 – Configure MySQL Database
+
+1. Install and start MySQL Server.
+2. Open MySQL Workbench.
+3. Create the project database:
+
+```sql
+CREATE DATABASE creditpulse_db;
+```
+
+4. Configure the database user and permissions according to your local MySQL setup.
+5. Ensure the required tables are available:
+
+- applicants
+- loans
+- risk_assessment
+
+Use the project's database setup scripts or SQL definitions to create the tables.
+
+**Important:** Do not publish database passwords or credentials in GitHub. Enter credentials securely when running the application.
+
+### Step 5 – Run the Database Connection Test
+
+```bash
+python creditpulse_mysql.py
+```
+
+Enter your MySQL password when prompted.
+
+A successful connection should display:
+
+```text
+CreditPulse MySQL connection successful!
+Connected Database: creditpulse_db
+```
+
+### Step 6 – Run the Streamlit Application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your default browser. If it does not, open the local URL displayed in the terminal.
+
+### Step 7 – Explore the Jupyter Notebook
+
+Open Visual Studio Code, select the project's virtual environment as the Jupyter kernel and open:
+
+```text
+01_credit_data_analysis.ipynb
+```
+
+Run the notebook cells to explore the credit dataset, perform analysis and review the model development workflow.
+
+### Step 8 – Open the Power BI Dashboard
+
+Open the following file using Microsoft Power BI Desktop:
+
+```text
+CreditPulse_Dashboard.pbix
+```
+
+Refresh the data source if required and configure the MySQL connection using your local database settings.
+
+## 15. Running the Project
+
+| Component | Command / File |
+|---|---|
+| Database connection test | `python creditpulse_mysql.py` |
+| Streamlit application | `python -m streamlit run app.py` |
+| Data analysis | `01_credit_data_analysis.ipynb` |
+| Power BI dashboard | `CreditPulse_Dashboard.pbix` |
+
+**Note:** The MySQL database must be running and configured before using database-dependent features of the Streamlit application.
