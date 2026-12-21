@@ -1,0 +1,33 @@
+## Security and Data Privacy
+
+Security and responsible data handling are important considerations in the CreditPulse project.
+
+The following practices are followed to reduce the risk of exposing sensitive information:
+
+### Database Credential Protection
+- Database passwords are not hardcoded into the application source code.
+- MySQL credentials are entered securely at runtime.
+- Password input fields use masked input to prevent passwords from being displayed on screen.
+- Database connection details are handled separately from the prediction logic.
+
+### Sensitive File Protection
+- `.env` files and credential-containing configuration files are excluded from Git tracking using `.gitignore`.
+- Virtual environments, temporary files and Python cache files are excluded from the repository.
+- Database passwords, API keys and other confidential information should not be committed to GitHub.
+
+### Jupyter Notebook Security
+- Notebook outputs are reviewed before publishing.
+- Sensitive information, database credentials and private configuration details are removed from notebook outputs.
+- Only relevant code, analysis and project results are retained in the published notebook.
+
+### Database Security
+- MySQL access is configured using a dedicated database user.
+- Database permissions are restricted to the operations required by the application.
+- Database credentials are not included in publicly shared project files.
+
+### Responsible Use
+- The German Credit dataset is used for academic and portfolio project purposes.
+- Model predictions are analytical outputs and should not be treated as final lending decisions.
+- Credit risk predictions should be interpreted alongside appropriate financial, regulatory and institutional assessment procedures.
+
+**Security Note:** Users deploying this project should configure their own database credentials securely and verify that no confidential information is included in publicly accessible files.
